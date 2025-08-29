@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}User Details{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">User Details</h1>
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('users.list') }}">Back</a>
+    <a class="btn btn-primary" href="{{ url_for('users.edit', user_id=user.id) }}">Edit</a>
+    <form class="d-inline" action="{{ url_for('users.delete', user_id=user.id) }}" method="post" onsubmit="return confirm('Delete this user?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Name</dt>
+      <dd class="col-sm-9">{{ user.name }}</dd>
+
+      <dt class="col-sm-3">Email</dt>
+      <dd class="col-sm-9">{{ user.email }}</dd>
+
+      <dt class="col-sm-3">Phone</dt>
+      <dd class="col-sm-9">{{ user.phone_number }}</dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}
+

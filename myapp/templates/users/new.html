@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Create User{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Create User</h1>
+  <a class="btn btn-outline-secondary" href="{{ url_for('users.list') }}">Back</a>
+</div>
+{% include 'users/_form.html' %}
+{% endblock %}
+
